@@ -33,7 +33,8 @@ for r in t[4:]:
     if p[:4].isdigit(): year = int(p[:4]); assert year not in totals, ('year twice', year); continue
     v = r[1:10]
     if p.startswith('Jan. - Dec'): totals[year] = v
-    elif p[:3] in {m[:3] for m in MONTHS} and p not in MONTHS: raise SystemExit(f'month label not understood: {p}')
+    elif p[:3] in {m[:3] for m in MONTHS} and p not in MONTHS and '-' not in p:   # 'Jan. - Oct.' is a subtotal
+        raise SystemExit(f'month label not understood: {p}')
     elif p in MONTHS:
         if all(x is None for x in v): continue
         assert all(isinstance(x, (int, float)) for x in v), ('blank or text', year, p, v)
