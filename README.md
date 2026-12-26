@@ -15,7 +15,7 @@ The US trade deficit was $120 billion in October 2026: the country bought that m
 
 - **Not adjusted for inflation or the size of the economy.** Records in dollars are common when both grow.
 - **October 2025 was unusually low**, so the rise from it looks steep. The average for all of 2025 was $78 billion a month.
-- **Months jump about.** A single month can move with a few big shipments, such as gold. Compare several months together.
+- **Months jump about.** A single month can move with a few big shipments. Compare several months together.
 - **Recent months get revised**, and older years once a year.
 - **Goods are counted on a balance-of-payments basis**, which differs a little from customs figures. For trade with each country, see [US trade by country](https://datahub.io/core/us-trade-by-country). For tariffs, see [US average tariff rate](https://datahub.io/core/us-average-tariff-rate).
 

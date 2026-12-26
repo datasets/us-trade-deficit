@@ -505,7 +505,7 @@
                 "filter": "datum.day == '2009-01-01'"
               },
               {
-                "calculate": "toNumber(datum.services_balance_musd)*(1)",
+                "calculate": "toNumber(datum.services_balance_musd)*(0.001)",
                 "as": "v"
               },
               {
@@ -519,8 +519,8 @@
               "fontWeight": 600,
               "color": "#6b7280",
               "align": "center",
-              "dx": 0,
-              "dy": -16
+              "dx": -10,
+              "dy": -24
             },
             "encoding": {
               "x": {
@@ -556,7 +556,7 @@
                 "filter": "datum.day == '2012-01-01'"
               },
               {
-                "calculate": "toNumber(datum.goods_balance_musd)*(1)",
+                "calculate": "toNumber(datum.goods_balance_musd)*(0.001)",
                 "as": "v"
               },
               {
