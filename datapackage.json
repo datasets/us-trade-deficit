@@ -1,7 +1,7 @@
 {
   "name": "us-trade-deficit",
   "title": "US Trade Deficit, Monthly Since 1992",
-  "description": "The US trade deficit was $120 billion in October 2026, three times what it was a year before, when it hit its lowest since 2019. Monthly exports, imports and balance for goods and services since January 1992.",
+  "description": "The US trade deficit hit $120 billion in October 2026, close to its early-2025 record. It had halved in between. Monthly exports, imports and balance for goods and services since January 1992.",
   "keywords": [
     "US trade deficit",
     "US trade balance",
@@ -15,7 +15,7 @@
     {
       "name": "US-PD",
       "title": "Public domain: a work of the US federal government",
-      "path": "https://www.usa.gov/government-works"
+      "path": "https://www.usa.gov/government-copyright"
     }
   ],
   "sources": [
@@ -109,8 +109,8 @@
   "views": [
     {
       "name": "deficit",
-      "title": "The US trade deficit was $120 billion in October 2026, up from $37 billion a year before",
-      "description": "Imports less exports of goods and services, billion dollars a month, January 1992 to October 2026, adjusted for the season but not for inflation.",
+      "title": "The US trade deficit hit $120 billion in October 2026, close to its early-2025 record",
+      "description": "Imports less exports of goods and services, billion dollars a month, since January 1992, adjusted for the season but not for inflation. October 2025 was the lowest month since 2019.",
       "resources": [
         "monthly"
       ],
@@ -353,7 +353,7 @@
     {
       "name": "goods-services",
       "title": "The US buys far more goods than it sells, and sells more services than it buys",
-      "description": "Exports less imports, billion dollars a month, January 1992 to October 2026, adjusted for the season but not for inflation. Below zero is a deficit.",
+      "description": "Exports less imports, billion dollars a month, since January 1992, adjusted for the season but not for inflation. Below zero is a deficit.",
       "resources": [
         "monthly"
       ],

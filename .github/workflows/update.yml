@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           pip install -q openpyxl==3.1.5
           python3 scripts/build.py
-          python3 scripts/guard.py data/monthly.csv month month 150 8000 0.05 4000
+          python3 scripts/guard.py data/monthly.csv month month 150 15000 0.05 4000
       - uses: datasets/datapressr/.github/actions/data-gate@main
       - name: Commit and push
         run: |

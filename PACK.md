@@ -11,23 +11,23 @@ factcheck: independent agent, 26 December 2026; all points fixed
 
 Page: https://datahub.io/core/us-trade-deficit
 
-Hook: The US trade deficit was $120 billion in October 2026. A year before it was $37 billion.
+Hook: The US trade deficit hit $120 billion in October 2026, close to its early-2025 record.
 
 One line: What America buys from and sells to the world, goods and services, every month since 1992.
 
 Post (own channels):
-- The US trade deficit was $120 billion in October 2026. A year before it was $37 billion, the lowest since 2019. Every month since 1992: https://datahub.io/core/us-trade-deficit
+- The US trade deficit hit $120 billion in October 2026, close to its early-2025 record. In between it had halved. Every month since 1992: https://datahub.io/core/us-trade-deficit
 
 Credit: Source: US Census Bureau and Bureau of Economic Analysis.
 
 Never: praise or blame a government; say tariffs worked or failed; call the deficit money lost.
 
-Companion story angle: Which goods made the deficit swing from $37 billion to $120 billion in a year?
+Companion story angle: How much of the new US trade deficit is computers?
 
 ## bluesky
 
 ```
-The US trade deficit was $120 billion in October 2026. A year before it was $37 billion, the lowest since 2019. Every month since 1992. {link}
+The US trade deficit hit $120 billion in October 2026, close to its early-2025 record. In between it had halved. Every month since 1992. {link}
 ```
 
 approve:

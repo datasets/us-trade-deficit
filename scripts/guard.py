@@ -2,6 +2,7 @@
 """Compare freshly built CSVs with the published ones (git HEAD); stop the update if something looks wrong.
 
 python3 scripts/guard.py FILE KEY[,KEY] DATECOL MAXAGEDAYS ABS REL MAXCHANGED   (seven values per file, repeatable)
+ABS may set a limit of its own for a column: 30000,price=1.5
 Stops when a published row or value has gone, the newest date is not at least as late as before or is older than
 MAXAGEDAYS, more than MAXCHANGED values differ, or one differs by more than ABS and by more than the share REL.
 Stops too when a new row moves further from the row before it than twice the largest step (or 1.5 times the largest ratio)
@@ -34,7 +35,8 @@ for f, keys, dcol, age, ab, rel, limit in zip(*[iter(a)] * 7):
             changed += 1
             try: x, y = float(v), float(w)
             except ValueError: continue
-            assert abs(x - y) <= float(ab) or abs(x - y) <= float(rel) * abs(x), (f, 'value rewritten', k, c, v, w)
+            lim = dict(p.split('=') for p in ab.split(',')[1:]).get(c, ab.split(',')[0])
+            assert abs(x - y) <= float(lim) or abs(x - y) <= float(rel) * abs(x), (f, 'value rewritten', k, c, v, w)
     assert changed <= int(limit), (f, 'history rewritten', changed)
     group = lambda k: tuple(x for x, n in zip(k, keys) if n != dcol)
     def steps(t):   # size of each step from one row to the next, by group and column

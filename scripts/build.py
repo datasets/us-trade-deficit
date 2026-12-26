@@ -6,7 +6,7 @@ python3 scripts/build.py            fetch, save in archive/, build data/
 python3 scripts/build.py --offline  rebuild from archive/
 Then python3 scripts/guard.py ... (see .github/workflows/update.yml) compares with the published version.
 """
-import csv, datetime, io, sys, time, urllib.request
+import csv, datetime, io, re, sys, time, urllib.request
 from pathlib import Path
 import openpyxl
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,10 +29,11 @@ assert str(t[0][0]).startswith('U.S. International Trade in Goods and Services')
 assert [t[2][i] for i in (2, 5, 8)] == ['Balance', 'Exports', 'Imports'] and t[3][1:10] == ['Total', 'Goods (1)', 'Services'] * 3, ('columns changed', t[2], t[3])
 year, rows, totals = None, [], {}
 for r in t[4:]:
-    p = str(r[0] or '')
+    p = re.sub(r'\s*\([RP]\)$', '', str(r[0] or '').strip())   # a month may be marked revised or preliminary
     if p[:4].isdigit(): year = int(p[:4]); assert year not in totals, ('year twice', year); continue
     v = r[1:10]
     if p.startswith('Jan. - Dec'): totals[year] = v
+    elif p[:3] in {m[:3] for m in MONTHS} and p not in MONTHS: raise SystemExit(f'month label not understood: {p}')
     elif p in MONTHS:
         if all(x is None for x in v): continue
         assert all(isinstance(x, (int, float)) for x in v), ('blank or text', year, p, v)
