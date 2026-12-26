@@ -1,0 +1,708 @@
+{
+  "name": "us-trade-deficit",
+  "title": "US Trade Deficit, Monthly Since 1992",
+  "description": "The US trade deficit was $120 billion in October 2026, three times what it was a year before, when it hit its lowest since 2019. Monthly exports, imports and balance for goods and services since January 1992.",
+  "keywords": [
+    "US trade deficit",
+    "US trade balance",
+    "trade deficit by month",
+    "US imports",
+    "US exports",
+    "goods and services",
+    "balance of trade"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a work of the US federal government",
+      "path": "https://www.usa.gov/government-works"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Census Bureau and Bureau of Economic Analysis: U.S. International Trade in Goods and Services, 1992 to present",
+      "path": "https://www.census.gov/foreign-trade/statistics/historical/exhibit_history.xlsx"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "maxLagDays": 130,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "monthly": {
+          "key": "month",
+          "dateField": "month",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "US trade in goods and services by month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "balance_musd",
+            "type": "integer",
+            "description": "Exports less imports, goods and services, in million dollars, adjusted for the season. A minus sign is a deficit."
+          },
+          {
+            "name": "goods_balance_musd",
+            "type": "integer",
+            "description": "Exports less imports, goods only, in million dollars, adjusted for the season. A minus sign is a deficit."
+          },
+          {
+            "name": "services_balance_musd",
+            "type": "integer",
+            "description": "Exports less imports, services only, in million dollars, adjusted for the season. A minus sign is a deficit."
+          },
+          {
+            "name": "exports_musd",
+            "type": "integer",
+            "description": "Exports of goods and services, in million dollars, adjusted for the season."
+          },
+          {
+            "name": "goods_exports_musd",
+            "type": "integer",
+            "description": "Exports of goods, in million dollars, adjusted for the season."
+          },
+          {
+            "name": "services_exports_musd",
+            "type": "integer",
+            "description": "Exports of services, in million dollars, adjusted for the season."
+          },
+          {
+            "name": "imports_musd",
+            "type": "integer",
+            "description": "Imports of goods and services, in million dollars, adjusted for the season."
+          },
+          {
+            "name": "goods_imports_musd",
+            "type": "integer",
+            "description": "Imports of goods, in million dollars, adjusted for the season."
+          },
+          {
+            "name": "services_imports_musd",
+            "type": "integer",
+            "description": "Imports of services, in million dollars, adjusted for the season."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "deficit",
+      "title": "The US trade deficit was $120 billion in October 2026, up from $37 billion a year before",
+      "description": "Imports less exports of goods and services, billion dollars a month, January 1992 to October 2026, adjusted for the season but not for inflation.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) ? datum.month : toDate(datum.month + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.balance_musd) && datum.balance_musd !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.balance_musd)*(-0.001)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a month",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Trade deficit, billion dollars",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2025-03-01'"
+              },
+              {
+                "calculate": "toNumber(datum.balance_musd)*(-0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.0f') + 'bn, March 2025'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "right",
+              "dx": -7,
+              "dy": 2
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a month",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2025-10-01'"
+              },
+              {
+                "calculate": "toNumber(datum.balance_musd)*(-0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.0f') + 'bn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 2,
+              "dy": 15
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a month",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.balance_musd)*(-0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.0f') + 'bn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Billion dollars a month",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "goods-services",
+      "title": "The US buys far more goods than it sells, and sells more services than it buys",
+      "description": "Exports less imports, billion dollars a month, January 1992 to October 2026, adjusted for the season but not for inflation. Below zero is a deficit.",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.month) ? datum.month : toDate(datum.month + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#9ca3af",
+              "strokeWidth": 1
+            },
+            "encoding": {
+              "y": {
+                "datum": 0
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.services_balance_musd) && datum.services_balance_musd !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.services_balance_musd)*(0.001)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Exports less imports, billion dollars a month",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Services balance, billion dollars",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "isValid(datum.goods_balance_musd) && datum.goods_balance_musd !== ''"
+              },
+              {
+                "calculate": "toNumber(datum.goods_balance_musd)*(0.001)",
+                "as": "v"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.2,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Exports less imports, billion dollars a month",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Month",
+                  "format": "%B %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Goods balance, billion dollars",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2009-01-01'"
+              },
+              {
+                "calculate": "toNumber(datum.services_balance_musd)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'Services'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": -16
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Exports less imports, billion dollars a month",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2012-01-01'"
+              },
+              {
+                "calculate": "toNumber(datum.goods_balance_musd)*(1)",
+                "as": "v"
+              },
+              {
+                "calculate": "'Goods'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": 26
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Exports less imports, billion dollars a month",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.services_balance_musd)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'+$' + format(datum.v,'.0f') + 'bn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 4
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Exports less imports, billion dollars a month",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == datum.last"
+              },
+              {
+                "calculate": "toNumber(datum.goods_balance_musd)*(0.001)",
+                "as": "v"
+              },
+              {
+                "calculate": "'−$' + format(-datum.v,'.0f') + 'bn'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 4
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 6,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Exports less imports, billion dollars a month",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
