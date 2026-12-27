@@ -5,7 +5,7 @@ The US trade deficit hit $120 billion in October 2026: the country bought that m
 - **Only two months have been worse in dollars**: January and March 2025, at $125 billion and $133 billion.
 - **The deficit doubled in a year.** It averaged $110 billion a month from August to October 2026, against $52 billion in the same months of 2025. But over January to October the two years are level, at about $780 billion and $790 billion.
 - **Computers and other equipment drove the rise.** Imports of such capital goods went from $95 billion in October 2025 to $173 billion a year later, about 70% of the rise in goods imports, according to the [detailed tables](https://www.bea.gov/data/intl-trade-investment/international-trade-goods-and-services).
-- **Imports hit a record $452 billion in October 2026.** Exports did too, at $331 billion, but imports had grown faster: 33% in a year against 10%.
+- **Imports hit a record $452 billion in October 2026.** Exports did too, at $331 billion, but imports had grown faster: over August to October they were 26% up on a year before, against 10% for exports.
 - **All of the deficit is in goods.** The US sold $150 billion less in goods than it bought, and $30 billion more in services.
 - **The deficit for all of 2025 was $932 billion**, the biggest year in dollars in this record.
 
